@@ -18,6 +18,7 @@
   --nav: #1f2a44; --nav-text: #c9d2e6; --nav-line: #3b4b72; --nav-head: #ffffff;
   --ok: #12733a; --ok-soft: #e3f3e9; --warn: #9a4a08; --warn-soft: #fbefdd;
   --wb: #a1148c;
+  --c1: #2644c0; --c2: #12733a; --c3: #9a4a08;
   --shadow: 0 1px 2px rgba(15, 21, 35, .06), 0 1px 6px rgba(15, 21, 35, .05);
 }
 @media (prefers-color-scheme: dark) {
@@ -29,6 +30,7 @@
     --nav: #151c2e; --nav-text: #c7d0e2; --nav-line: #2f3b57; --nav-head: #ffffff;
     --ok: #74d6a0; --ok-soft: #16301f; --warn: #f0b06a; --warn-soft: #33240f;
     --wb: #e58fd6;
+    --c1: #8ba4ff; --c2: #74d6a0; --c3: #f0b06a;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4);
   }
 }
@@ -117,6 +119,49 @@ a { color: var(--accent); }
 .about-facts > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; box-shadow: var(--shadow); }
 .about-facts b { display: block; font-size: 21px; line-height: 1.15; }
 .about-facts span { color: var(--muted); font-size: 11px; }
+
+/* ---------- таймлайн B2B ---------- */
+.timeline { display: grid; gap: 10px; }
+.tl { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+.tl-date { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 2px; }
+.tl-body h3 { margin: 0 0 4px; font-size: 16px; letter-spacing: -.01em; }
+.tl-body p { margin: 0; font-size: 13px; }
+@media (max-width: 620px) { .tl { grid-template-columns: 1fr; gap: 4px; padding: 15px 16px; } }
+
+/* ---------- e-commerce ---------- */
+.gmv-chart { display: flex; align-items: flex-end; gap: 18px; height: 250px; padding: 18px 8px 0; border-bottom: 1px solid var(--line); }
+.gmv-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; min-width: 0; }
+.gmv-val { font-size: 12px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.gmv-stack { width: 100%; max-width: 70px; height: var(--h); display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; }
+.gmv-stack i { display: block; width: 100%; }
+.gmv-stack .s1, .gmv-legend .s1 { background: var(--c1); }
+.gmv-stack .s2, .gmv-legend .s2 { background: var(--c2); }
+.gmv-stack .s3, .gmv-legend .s3 { background: var(--c3); }
+.gmv-year { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.gmv-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+.gmv-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gmv-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.table-wrap { overflow-x: auto; }
+.rows { display: flex; flex-direction: column; }
+.thead { display: grid; gap: 10px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; padding: 0 4px 8px; border-bottom: 1px solid var(--line); }
+.row { display: grid; gap: 10px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--line); font-size: 13px; min-width: 0; }
+.row:last-child { border-bottom: 0; }
+.c { min-width: 0; }
+.c.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ecom-grid { grid-template-columns: 64px repeat(4, minmax(0, 1fr)); }
+.ecom-row .c.num { text-align: right; }
+.ecom-row.ecom-total { font-weight: 700; border-top: 2px solid var(--line); }
+@media (max-width: 700px) {
+  .gmv-chart { gap: 8px; height: 200px; padding-left: 0; padding-right: 0; }
+  .gmv-val { font-size: 10.5px; }
+  .thead.ecom-grid { display: none; }
+  .row.ecom-row { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  .row.ecom-row .c { flex: 1 1 45%; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; }
+  .row.ecom-row .c:first-child { flex-basis: 100%; font-weight: 700; }
+  .row.ecom-row .c:last-child { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 5px; }
+  .row.ecom-row .c.num { text-align: left; }
+  .row.ecom-row .c[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+}
 
 /* ---------- кейсы ---------- */
 .case { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
@@ -258,7 +303,8 @@ a { color: var(--accent); }
     <nav class="nav" aria-label="Разделы портфолио">
       <a href="#cases">Проекты</a>
       <a href="#services">Услуги</a>
-      <a href="#approach">Подход</a>
+      <a href="#b2b">B2B</a>
+      <a href="#ecommerce">E-commerce</a>
       <a href="#stack">Стек</a>
       <a href="#contact">Контакты</a>
       <a class="nav-demo" href="index.html">Демо-стенд ↗</a>
@@ -278,13 +324,13 @@ a { color: var(--accent); }
       </div>
     </div>
     <aside class="hero-card">
-      <span class="card-label">В эксплуатации</span>
-      <div class="hero-num">33 800+</div>
-      <p>заказов обработано<br>на трёх площадках</p>
+      <span class="card-label">WB · с 2022 года</span>
+      <div class="hero-num">167 млн ₽</div>
+      <p>GMV на Wildberries<br>по трём ИП</p>
       <div class="hero-split">
-        <div><b>12</b><span>кабинетов</span></div>
-        <div><b>2 691</b><span>автотест</span></div>
-        <div><b>24/7</b><span>онлайн</span></div>
+        <div><b>248 837</b><span>заказов</span></div>
+        <div><b>3</b><span>ИП</span></div>
+        <div><b>95,7%</b><span>выкуп</span></div>
       </div>
     </aside>
   </section>
@@ -294,9 +340,9 @@ a { color: var(--accent); }
     <div class="about">
       <p class="about-lead">Мой основной продукт — FBS Hub: операционный контур, который закрывает заказы, остатки, карточки, этикетки, приёмку, экономику и рекламу для 12 кабинетов продавца. Параллельно развиваю «Карточки» и WB AI Platform — инструменты для контента и аналитики маркетплейсов.</p>
       <div class="about-facts">
-        <div><b>12</b><span>кабинетов продавца</span></div>
-        <div><b>3</b><span>площадки по API: WB, Ozon, ЯМ</span></div>
-        <div><b>33 800+</b><span>заказов в базе</span></div>
+        <div><b>3</b><span>ИП на WB</span></div>
+        <div><b>167 млн ₽</b><span>GMV на WB</span></div>
+        <div><b>248 837</b><span>заказов на WB</span></div>
         <div><b>2 691</b><span>автотест в образе</span></div>
       </div>
     </div>
@@ -364,7 +410,7 @@ a { color: var(--accent); }
 
       <div class="results">
         <div class="result"><b>12</b><span>кабинетов</span></div>
-        <div class="result"><b>33 800+</b><span>заказов</span></div>
+        <div class="result"><b>33 800+</b><span>заказов в хабе</span></div>
         <div class="result"><b>114</b><span>миграций</span></div>
         <div class="result"><b>2 691</b><span>автотест</span></div>
       </div>
@@ -425,21 +471,80 @@ a { color: var(--accent); }
     </ol>
   </section>
 
-  <section class="section" id="experience">
-    <div class="section-title"><span>04</span><h2>Опыт</h2></div>
-    <div class="about">
-      <p class="about-lead">20 лет трудового стажа, 11 лет — в B2B-продажах, из них 2 года — руководитель отдела продаж. С 2023 года — e-commerce: 12 кабинетов на WB, Ozon и Яндекс Маркете, более 33 800 заказов, собственная разработка и эксплуатация систем.</p>
-      <div class="about-facts">
-        <div><b>20 лет</b><span>опыта</span></div>
-        <div><b>11 лет</b><span>в B2B-продажах</span></div>
-        <div><b>с 2023</b><span>в e-commerce</span></div>
-        <div><b>24/7</b><span>эксплуатация</span></div>
-      </div>
+  <section class="section" id="b2b">
+    <div class="section-title"><span>04</span><h2>Путь в B2B</h2><p class="section-sub">20 лет трудового стажа · 11 лет в B2B-продажах</p></div>
+    <p class="section-lead">От менеджера отдела продаж до руководителя отдела продаж: клиентская база, переговоры, план и воронка, управление командой и ключевые клиенты.</p>
+    <div class="timeline">
+      <article class="tl">
+        <div class="tl-date">2012–2017</div>
+        <div class="tl-body">
+          <h3>Менеджер отдела продаж · «Уваров и К»</h3>
+          <p>B2B-продажи: клиентская база, переговоры, сопровождение сделок.</p>
+        </div>
+      </article>
+      <article class="tl">
+        <div class="tl-date">08.2017–07.2023</div>
+        <div class="tl-body">
+          <h3>ООО «АРОСА» · руководитель отдела продаж</h3>
+          <p>Ведущий менеджер регионального отдела продаж (с 01.12.2017). С 02.08.2021 — руководитель отдела продаж департамента МСК: план и воронка, управление менеджерами, обучение, работа с ключевыми клиентами.</p>
+        </div>
+      </article>
+    </div>
+    <div class="results" style="margin-top:14px">
+      <div class="result"><b>20 лет</b><span>трудового стажа</span></div>
+      <div class="result"><b>11 лет</b><span>в B2B-продажах</span></div>
+      <div class="result"><b>2 года</b><span>руководителем отдела продаж</span></div>
+      <div class="result"><b>2023</b><span>переход в e-commerce</span></div>
     </div>
   </section>
 
+  <section class="section" id="ecommerce">
+    <div class="section-title"><span>05</span><h2>E-commerce: наши ИП на WB</h2><p class="section-sub">с запуска по 03.12.2026 · три ИП</p></div>
+    <p class="section-lead">Три ИП группы на Wildberries: старт в 2022, 2023 и 2026. От первого миллиона до 167 млн ₽ GMV — на своих процессах и своём сервисе.</p>
+    <div class="results" style="margin-bottom:14px">
+      <div class="result"><b>167 млн ₽</b><span>GMV на WB</span></div>
+      <div class="result"><b>248 837</b><span>заказов на WB</span></div>
+      <div class="result"><b>95,7%</b><span>выкуп, шт.</span></div>
+      <div class="result"><b>97,5 млн ₽</b><span>к перечислению</span></div>
+    </div>
+    <article class="case">
+      <div class="case-head">
+        <div>
+          <h3>Рост по годам</h3>
+          <p class="card-sub" style="margin:4px 0 0">GMV, млн ₽ · 2026 — на 03.12.2026, неполный год</p>
+        </div>
+      </div>
+      <div class="gmv-chart" role="img" aria-label="GMV на WB по годам: 2022 — 1,6 млн; 2023 — 9,8 млн; 2024 — 26,3 млн; 2025 — 52,2 млн; 2026 — 77,1 млн рублей">
+        <div class="gmv-col"><span class="gmv-val">1,6</span><div class="gmv-stack" style="--h:2.1%"><i class="s1" style="height:100%"></i></div><span class="gmv-year">2022</span></div>
+        <div class="gmv-col"><span class="gmv-val">9,8</span><div class="gmv-stack" style="--h:12.7%"><i class="s1" style="height:99.3%"></i><i class="s2" style="height:0.7%"></i></div><span class="gmv-year">2023</span></div>
+        <div class="gmv-col"><span class="gmv-val">26,3</span><div class="gmv-stack" style="--h:34.2%"><i class="s1" style="height:47.3%"></i><i class="s2" style="height:52.7%"></i></div><span class="gmv-year">2024</span></div>
+        <div class="gmv-col"><span class="gmv-val">52,2</span><div class="gmv-stack" style="--h:67.7%"><i class="s1" style="height:39.1%"></i><i class="s2" style="height:60.9%"></i></div><span class="gmv-year">2025</span></div>
+        <div class="gmv-col"><span class="gmv-val">77,1</span><div class="gmv-stack" style="--h:100%"><i class="s1" style="height:21.3%"></i><i class="s2" style="height:39.0%"></i><i class="s3" style="height:39.7%"></i></div><span class="gmv-year">2026*</span></div>
+      </div>
+      <div class="gmv-legend">
+        <span><i class="s1"></i>ИП · старт 2022</span>
+        <span><i class="s2"></i>ИП · старт 2023</span>
+        <span><i class="s3"></i>ИП · старт 2026</span>
+      </div>
+      <div class="table-wrap" style="margin-top:18px">
+        <div class="thead ecom-grid" aria-hidden="true">
+          <span>Год</span><span style="text-align:right">ИП · 2022</span><span style="text-align:right">ИП · 2023</span><span style="text-align:right">ИП · 2026</span><span style="text-align:right">Итого</span>
+        </div>
+        <div class="rows">
+          <div class="row ecom-row ecom-grid"><div class="c" data-label="Год"><b>2022</b></div><div class="c num" data-label="ИП · 2022">1,64</div><div class="c num" data-label="ИП · 2023">—</div><div class="c num" data-label="ИП · 2026">—</div><div class="c num" data-label="Итого"><b>1,64</b></div></div>
+          <div class="row ecom-row ecom-grid"><div class="c" data-label="Год"><b>2023</b></div><div class="c num" data-label="ИП · 2022">9,71</div><div class="c num" data-label="ИП · 2023">0,06</div><div class="c num" data-label="ИП · 2026">—</div><div class="c num" data-label="Итого"><b>9,77</b></div></div>
+          <div class="row ecom-row ecom-grid"><div class="c" data-label="Год"><b>2024</b></div><div class="c num" data-label="ИП · 2022">12,47</div><div class="c num" data-label="ИП · 2023">13,87</div><div class="c num" data-label="ИП · 2026">—</div><div class="c num" data-label="Итого"><b>26,33</b></div></div>
+          <div class="row ecom-row ecom-grid"><div class="c" data-label="Год"><b>2025</b></div><div class="c num" data-label="ИП · 2022">20,38</div><div class="c num" data-label="ИП · 2023">31,81</div><div class="c num" data-label="ИП · 2026">—</div><div class="c num" data-label="Итого"><b>52,19</b></div></div>
+          <div class="row ecom-row ecom-grid"><div class="c" data-label="Год"><b>2026*</b></div><div class="c num" data-label="ИП · 2022">16,44</div><div class="c num" data-label="ИП · 2023">30,05</div><div class="c num" data-label="ИП · 2026">30,56</div><div class="c num" data-label="Итого"><b>77,05</b></div></div>
+          <div class="row ecom-row ecom-grid ecom-total"><div class="c" data-label="Год">Итого</div><div class="c num" data-label="ИП · 2022">60,64</div><div class="c num" data-label="ИП · 2023">75,79</div><div class="c num" data-label="ИП · 2026">30,56</div><div class="c num" data-label="Итого">166,99</div></div>
+        </div>
+      </div>
+      <p class="case-note">2026* — на 03.12.2026, неполный год. GMV — сумма заказов по розничным ценам с учётом согласованной скидки; суммы округлены. 248 837 заказов, 271 130 единиц, выкуп 259 552 шт. (95,7%), итого к перечислению 97,5 млн ₽. Источник — отчёты WB Partners.</p>
+    </article>
+  </section>
+
   <section class="section" id="stack">
-    <div class="section-title"><span>05</span><h2>Стек</h2></div>
+    <div class="section-title"><span>06</span><h2>Стек</h2></div>
     <div class="stack">
       <div class="stack-group">
         <h4>Backend</h4>

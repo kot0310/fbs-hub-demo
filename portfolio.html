@@ -112,6 +112,7 @@ a { color: var(--accent); }
 .section-title .section-sub { color: var(--muted); font-size: 12.5px; margin: 0; flex-basis: 100%; }
 .about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 .about-lead { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.4; letter-spacing: -.015em; margin: 0; }
+.section-lead { font-size: clamp(17px, 2vw, 21px); line-height: 1.45; letter-spacing: -.01em; margin: 0 0 16px; max-width: 840px; }
 .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .about-facts > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; box-shadow: var(--shadow); }
 .about-facts b { display: block; font-size: 21px; line-height: 1.15; }
@@ -255,7 +256,8 @@ a { color: var(--accent); }
       <span class="brand-text"><b>Константин Гончаров</b><small>AI × e-commerce</small></span>
     </a>
     <nav class="nav" aria-label="Разделы портфолио">
-      <a href="#cases">Кейсы</a>
+      <a href="#cases">Проекты</a>
+      <a href="#services">Услуги</a>
       <a href="#approach">Подход</a>
       <a href="#stack">Стек</a>
       <a href="#contact">Контакты</a>
@@ -267,8 +269,8 @@ a { color: var(--accent); }
     <div class="hero-copy">
       <p class="eyebrow">Портфолио · 2026</p>
       <h1>Константин Гончаров</h1>
-      <p class="hero-role">Строю системы для маркетплейсов и довожу их до ежедневной эксплуатации — с ИИ-агентами, автотестами и релизным циклом.</p>
-      <p class="lead">20 лет опыта, 11 из них — в B2B-продажах, с 2023 года — в e-commerce. Не заказываю разработку со стороны: сам ставлю задачи ИИ-агентам, проверяю код, принимаю результат и отвечаю за то, что система работает каждый день.</p>
+      <p class="hero-role">AI-разработчик и владелец e-commerce</p>
+      <p class="lead">20 лет опыта, 11 из них — в B2B-продажах, с 2023 года — в e-commerce. Строю системы для маркетплейсов и автоматизирую операции с ИИ-агентами: сам ставлю задачи, проверяю код и отвечаю за результат — от идеи до эксплуатации 24/7.</p>
       <div class="hero-actions">
         <a class="btn primary" href="index.html">Открыть демо-стенд</a>
         <a class="btn ghost" href="#cases">Смотреть кейсы</a>
@@ -290,7 +292,7 @@ a { color: var(--accent); }
   <section class="section" id="about">
     <div class="section-title"><span>00</span><h2>Коротко</h2></div>
     <div class="about">
-      <p class="about-lead">Мой основной продукт — FBS Hub: операционный контур, который закрывает заказы, остатки, карточки, этикетки, приёмку, экономику и рекламу для 12 кабинетов продавца.</p>
+      <p class="about-lead">Мой основной продукт — FBS Hub: операционный контур, который закрывает заказы, остатки, карточки, этикетки, приёмку, экономику и рекламу для 12 кабинетов продавца. Параллельно развиваю «Карточки» и WB AI Platform — инструменты для контента и аналитики маркетплейсов.</p>
       <div class="about-facts">
         <div><b>12</b><span>кабинетов продавца</span></div>
         <div><b>3</b><span>площадки по API: WB, Ozon, ЯМ</span></div>
@@ -302,14 +304,14 @@ a { color: var(--accent); }
 
   <section class="section" id="cases">
     <div class="section-title">
-      <span>01</span><h2>FBS Hub</h2>
-      <p class="section-sub">Операционный контур маркетплейсов · production</p>
+      <span>01</span><h2>Проекты</h2>
+      <p class="section-sub">FBS Hub · «Карточки» · WB AI Platform</p>
     </div>
     <article class="case">
       <div class="case-head">
         <div>
           <div class="tags"><span class="tag">Production</span><span class="tag">12 кабинетов</span><span class="tag">WB · Ozon · ЯМ</span><span class="tag">24/7</span></div>
-          <h3>Один сервис вместо ручной работы в кабинетах</h3>
+          <h3>FBS Hub: один сервис вместо ручной работы в кабинетах</h3>
         </div>
         <a class="link-arrow" href="index.html">Демо-стенд →</a>
       </div>
@@ -339,7 +341,7 @@ a { color: var(--accent); }
 
       <div class="ads-panel">
         <div>
-          <p class="eyebrow">Ключевой блок для роли</p>
+          <p class="eyebrow">Модуль рекламы</p>
           <h3>Реклама WB: от отчёта до ставки</h3>
           <ul class="checks">
             <li><b>Отчёт:</b> показы, клики, корзины, заказы, ДРР и конверсии по кампаниям, товарам и дням.</li>
@@ -398,8 +400,21 @@ a { color: var(--accent); }
     </div>
   </section>
 
+  <section class="section" id="services">
+    <div class="section-title"><span>02</span><h2>Чем могу быть полезен</h2></div>
+    <p class="section-lead">Могу закрыть направление целиком или усилить команду: от постановки задачи и API-интеграции до тестов, выкатки и мониторинга.</p>
+    <div class="modules">
+      <div class="module"><b>AI-агенты и разработка</b><span>декомпозиция, Claude Code, код, тесты, ревью, релизы</span></div>
+      <div class="module"><b>Интеграции с маркетплейсами</b><span>WB, Ozon, ЯМ: заказы, остатки, карточки, этикетки</span></div>
+      <div class="module"><b>Аналитика и экономика</b><span>воронка, ДРР, CPO, юнит-экономика, отчёты</span></div>
+      <div class="module"><b>Автоматизация операций</b><span>сборка, приёмка, уведомления, реклама</span></div>
+      <div class="module"><b>Надёжность</b><span>тесты, миграции, бэкапы, мониторинг</span></div>
+      <div class="module"><b>Процессы</b><span>постановка задач, документация, релизный цикл</span></div>
+    </div>
+  </section>
+
   <section class="section" id="approach">
-    <div class="section-title"><span>02</span><h2>Как я работаю с ИИ</h2></div>
+    <div class="section-title"><span>03</span><h2>Как я работаю с ИИ</h2></div>
     <ol class="steps">
       <li><span class="step-num">01</span><div><b>Задача</b><p>Бизнес-запрос превращаю в критерии готовности и проверяемый результат.</p></div></li>
       <li><span class="step-num">02</span><div><b>Агент</b><p>Декомпозиция, контекст и ограничения; Claude Code ведёт разработку.</p></div></li>
@@ -410,8 +425,21 @@ a { color: var(--accent); }
     </ol>
   </section>
 
+  <section class="section" id="experience">
+    <div class="section-title"><span>04</span><h2>Опыт</h2></div>
+    <div class="about">
+      <p class="about-lead">20 лет опыта, 11 из них — в B2B-продажах: прошёл путь от продаж до коммерческого директора. С 2023 года — e-commerce: 12 кабинетов на WB, Ozon и Яндекс Маркете, более 33 800 заказов, собственная разработка и эксплуатация систем.</p>
+      <div class="about-facts">
+        <div><b>20 лет</b><span>опыта</span></div>
+        <div><b>11 лет</b><span>в B2B-продажах</span></div>
+        <div><b>с 2023</b><span>в e-commerce</span></div>
+        <div><b>24/7</b><span>эксплуатация</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="stack">
-    <div class="section-title"><span>03</span><h2>Стек</h2></div>
+    <div class="section-title"><span>05</span><h2>Стек</h2></div>
     <div class="stack">
       <div class="stack-group">
         <h4>Backend</h4>
@@ -442,13 +470,14 @@ a { color: var(--accent); }
 
   <section class="cta" id="contact">
     <div>
-      <p class="eyebrow">Следующий шаг</p>
-      <h2>Готов к тестовому заданию</h2>
-      <p>Постановка задачи ИИ-агенту, проверка и приёмка результата, git, автотесты, описание изменений — формат третьего этапа отбора. Репозиторий приватный, открою доступ на время отбора.</p>
+      <p class="eyebrow">Контакты</p>
+      <h2>Открыт к проектам и предложениям</h2>
+      <p>Покажу демо, код и процесс на встрече. Репозитории приватные — доступ предоставлю по договорённости.</p>
       <p class="print-contact">Telegram: <a href="https://t.me/Konstantin_Sergeevich_Goncharov">@Konstantin_Sergeevich_Goncharov</a> · Демо-стенд: <a href="https://kot0310.github.io/fbs-hub-demo/">kot0310.github.io/fbs-hub-demo</a></p>
     </div>
     <div class="cta-actions">
       <a class="btn primary" href="index.html">Демо-стенд</a>
+      <a class="btn ghost" href="portfolio.pdf">Скачать PDF</a>
       <a class="btn ghost" href="https://t.me/Konstantin_Sergeevich_Goncharov">Telegram</a>
     </div>
   </section>

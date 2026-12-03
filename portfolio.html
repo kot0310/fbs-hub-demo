@@ -270,11 +270,13 @@ a { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
-  @page { margin: 13mm; }
-  body { background: #fff; color: #000; font-size: 10.5pt; }
+  @page { margin: 10mm; }
+  body { background: #fff; color: #000; font-size: 10pt; line-height: 1.4; }
   .top, .hero-actions, .cta-actions { display: none !important; }
   .hero, .ads-panel, .cta { background: #fff !important; color: #000 !important; border: 1px solid #bbb; box-shadow: none; }
-  .hero { padding: 24px; }
+  .hero { padding: 20px; }
+  .case { padding: 18px; }
+  .ads-panel { padding: 16px; }
   .hero::after { display: none; }
   .hero .eyebrow, .ads-panel .eyebrow, .cta .eyebrow, .hero .btn { color: #555 !important; }
   .hero-role, .lead, .hero-card p, .hero-split span, .checks li, .cta p { color: #333 !important; }
@@ -282,11 +284,11 @@ a { color: var(--accent); }
   .checks b { color: #000 !important; }
   .hero-card { border-color: #bbb; }
   .hero-num, .hero-split b { color: #000; }
-  .about-lead { font-size: 16pt; }
-  .section { padding-top: 18px; }
+  .about-lead { font-size: 15pt; }
+  .section { padding-top: 12px; }
   .section-title { break-after: avoid; }
   .case { break-inside: auto; }
-  .case-head, .case-cols, .ads-panel, .results, .case-bottom, .module, .stack-group, .steps li, .result { break-inside: avoid; }
+  .case-head, .case-cols, .ads-panel, .results, .case-bottom, .module, .stack-group, .steps li, .result, .tl, .gmv-chart { break-inside: avoid; }
   .case-head { break-after: avoid; }
   a { color: #000 !important; text-decoration: none; }
 }
@@ -485,7 +487,7 @@ a { color: var(--accent); }
       <article class="tl">
         <div class="tl-date">08.2017–07.2023</div>
         <div class="tl-body">
-          <h3>ООО «АРОСА» · руководитель отдела продаж</h3>
+          <h3>ООО «АРОСА» · ведущий менеджер → руководитель отдела продаж</h3>
           <p>Ведущий менеджер регионального отдела продаж (с 01.12.2017). С 02.08.2021 — руководитель отдела продаж департамента МСК: план и воронка, управление менеджерами, обучение, работа с ключевыми клиентами.</p>
         </div>
       </article>

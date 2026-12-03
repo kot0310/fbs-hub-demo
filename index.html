@@ -250,6 +250,25 @@ details.data-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); 
 .log li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .log li:last-child { border-bottom: 0; }
 .lt { color: var(--muted); font-size: 11px; }
+.ads-camp-grid { grid-template-columns: minmax(150px, 1.25fr) minmax(130px, 1.3fr) 96px 76px 64px 80px 54px auto; }
+.clusters-grid { grid-template-columns: minmax(130px, 1.4fr) 56px 64px 62px 76px auto; }
+.queries-grid { grid-template-columns: minmax(150px, 1.6fr) 64px 56px 60px auto; }
+.tasklist { list-style: none; margin: 0; padding: 0; }
+.tasklist li { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.tasklist li:last-child { border-bottom: 0; }
+.task-body { min-width: 0; font-size: 12.5px; }
+.task-why { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.minus-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; }
+@media (max-width: 700px) {
+  .thead.ads-camp-grid, .thead.clusters-grid, .thead.queries-grid { display: none; }
+  .row.adsrow { display: flex; flex-direction: column; gap: 4px; align-items: stretch; padding: 12px 2px; }
+  .row.adsrow .c { display: flex; justify-content: space-between; gap: 10px; text-align: right; }
+  .row.adsrow .c[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .row.adsrow .c.camp, .row.adsrow .c.prod { display: block; text-align: left; }
+  .row.adsrow .c.acts { justify-content: flex-start; flex-wrap: wrap; }
+  .tasklist li { grid-template-columns: 1fr auto; gap: 8px; }
+  .tasklist .task-prio { grid-column: 1 / -1; justify-self: start; }
+}
 
 /* ---------- карточки ---------- */
 .cards-list .row.cardrow { display: grid; grid-template-columns: 44px minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 12px; align-items: center; }
@@ -425,7 +444,7 @@ details.data-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); 
 
   <div class="notice">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.1"/></svg>
-    <span>Демо-стенд: все данные синтетические, клиентские данные не используются. Вкладки и кнопки — «Собрать», «Этикетка», «Лист сборки», «Разделить», «Передать», публикация карточки, ответы, помощник и решения приёмки — рабочие.</span>
+    <span>Демо-стенд: все данные синтетические, клиентские данные не используются. Вкладки и кнопки — «Собрать», «Этикетка», «Лист сборки», «Разделить», «Передать», ставки рекламы, минус-фразы, публикация карточки, ответы, помощник и решения приёмки — рабочие.</span>
   </div>
 
   <main>
@@ -1096,9 +1115,212 @@ details.data-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); 
       <div class="vhead">
         <div>
           <h2>Реклама</h2>
-          <p class="sub">WB-кампании · автопилот вне теста</p>
+          <p class="sub">WB-кампании · ставки, кластеры, минус-фразы · сегодня, МСК</p>
         </div>
       </div>
+      <div class="kpis">
+        <div class="kpi">
+          <span class="lab">Расход сегодня</span>
+          <span class="val">4 820 ₽ <small>3 кампании</small></span>
+          <span class="note">WB · 24 SKU в рекламе</span>
+        </div>
+        <div class="kpi">
+          <span class="lab">ДРР</span>
+          <span class="val">7,2% <small>цель ≤ 8%</small></span>
+          <span class="note">выручка с рекламы 66 650 ₽</span>
+        </div>
+        <div class="kpi">
+          <span class="lab">CPO · поиск</span>
+          <span class="val">214 ₽ <small>цель 200 ₽</small></span>
+          <span class="note">3 кластера · 2 выше цели</span>
+        </div>
+        <div class="kpi">
+          <span class="lab">Заказы с рекламы</span>
+          <span class="val">24 <small>+5 к вчера</small></span>
+          <span class="note">конверсия 3,1% · выкуп 78%</span>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="ap-head" style="margin:0 0 8px">
+          <div>
+            <h3>Задачи к 9:00</h3>
+            <p class="card-sub" style="margin:0">отчёт собран по API площадок · 08:57 МСК</p>
+          </div>
+          <span class="pill info">3 задачи · эффект 7 520 ₽/мес</span>
+        </div>
+        <ul class="tasklist" id="ad-tasks">
+          <li data-task="CPO · Лента упаковочная">
+            <span class="pill bad task-prio">Высокий</span>
+            <div class="task-body">
+              «Поиск · Лента упаковочная»: CPO 214 ₽ выше цели 200 ₽ на 7%.
+              <div class="task-why">Действие: снизить ставку кластера «лента упаковочная» до 28 ₽. Эффект: ≈ 4 800 ₽/мес.</div>
+            </div>
+            <button class="btn small" type="button" data-task>В работу</button>
+          </li>
+          <li data-task="CPO · Уголок защитный">
+            <span class="pill warn task-prio">Средний</span>
+            <div class="task-body">
+              «Авто · Уголок защитный 40×40»: CPO 273 ₽ при цели 200 ₽, ДРР 9,4%.
+              <div class="task-why">Действие: остановить кампанию или снизить ставку. Эффект: ≈ 2 400 ₽/мес.</div>
+            </div>
+            <button class="btn small" type="button" data-task>В работу</button>
+          </li>
+          <li data-task="Минус-фраза · бесплатно">
+            <span class="pill muted task-prio">Низкий</span>
+            <div class="task-body">
+              Запрос «бесплатно»: 1 100 показов, 0 заказов за 7 дней.
+              <div class="task-why">Действие: добавить в минус-фразы. Эффект: ≈ 320 ₽/мес.</div>
+            </div>
+            <button class="btn small" type="button" data-task>В работу</button>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" style="padding:14px">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div>
+            <h3 style="margin:0">Кампании WB</h3>
+            <p class="card-sub" id="ads-sub" style="margin:0">3 кампании · расход 4 820 ₽ за сегодня</p>
+          </div>
+          <div class="chips">
+            <button class="chip" type="button" data-adfilter="all" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-adfilter="search" aria-pressed="false">Поиск</button>
+            <button class="chip" type="button" data-adfilter="catalog" aria-pressed="false">Каталог</button>
+            <button class="chip" type="button" data-adfilter="auto" aria-pressed="false">Авто</button>
+            <button class="chip" type="button" data-adfilter="problem" aria-pressed="false">Проблемные</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="thead ads-camp-grid" aria-hidden="true">
+            <span>Кампания</span><span>Товар</span><span>Статус</span><span style="text-align:right">Расход</span><span style="text-align:right">Ставка</span><span style="text-align:right">CPO</span><span style="text-align:right">ДРР</span><span style="text-align:right">Действия</span>
+          </div>
+          <div class="rows" id="ads-camp-rows">
+            <div class="row adsrow ads-camp-grid" data-type="search" data-problem="1" data-spend="2140" data-cpo="214" data-state="on" data-camp="Поиск · Лента упаковочная">
+              <div class="c camp" data-label="Кампания"><span class="prod-name"><i class="dot wb"></i>Поиск · Лента упаковочная</span><span class="prod-art mono">WB · id 1834</span></div>
+              <div class="c prod" data-label="Товар"><span class="prod-name">Лента упаковочная 48 мм</span><span class="prod-art mono">DEMO-1042</span></div>
+              <div class="c status" data-label="Статус"><span class="pill ok">Активна</span></div>
+              <div class="c num" data-label="Расход">2 140 ₽</div>
+              <div class="c num bid" data-label="Ставка">32 ₽</div>
+              <div class="c num cpo" data-label="CPO"><span class="pill warn">214 ₽</span></div>
+              <div class="c num" data-label="ДРР">7,8%</div>
+              <div class="c acts" data-label="Действия">
+                <button class="btn small" type="button" data-act="bid">Ставка −10%</button>
+                <button class="btn small ghost" type="button" data-act="pause">Пауза</button>
+              </div>
+            </div>
+            <div class="row adsrow ads-camp-grid" data-type="catalog" data-problem="0" data-spend="1860" data-cpo="169" data-state="on" data-camp="Каталог · Короб 400×300×200">
+              <div class="c camp" data-label="Кампания"><span class="prod-name"><i class="dot wb"></i>Каталог · Короб 400×300×200</span><span class="prod-art mono">WB · id 2107</span></div>
+              <div class="c prod" data-label="Товар"><span class="prod-name">Короб 400×300×200</span><span class="prod-art mono">DEMO-4400</span></div>
+              <div class="c status" data-label="Статус"><span class="pill ok">Активна</span></div>
+              <div class="c num" data-label="Расход">1 860 ₽</div>
+              <div class="c num bid" data-label="Ставка">27 ₽</div>
+              <div class="c num cpo" data-label="CPO"><span class="pill ok">169 ₽</span></div>
+              <div class="c num" data-label="ДРР">6,1%</div>
+              <div class="c acts" data-label="Действия">
+                <button class="btn small" type="button" data-act="bid">Ставка −10%</button>
+                <button class="btn small ghost" type="button" data-act="pause">Пауза</button>
+              </div>
+            </div>
+            <div class="row adsrow ads-camp-grid" data-type="auto" data-problem="1" data-spend="820" data-cpo="273" data-state="on" data-camp="Авто · Уголок защитный 40×40">
+              <div class="c camp" data-label="Кампания"><span class="prod-name"><i class="dot wb"></i>Авто · Уголок защитный</span><span class="prod-art mono">WB · id 2210</span></div>
+              <div class="c prod" data-label="Товар"><span class="prod-name">Уголок защитный 40×40</span><span class="prod-art mono">DEMO-3301</span></div>
+              <div class="c status" data-label="Статус"><span class="pill ok">Активна</span></div>
+              <div class="c num" data-label="Расход">820 ₽</div>
+              <div class="c num bid" data-label="Ставка">авто</div>
+              <div class="c num cpo" data-label="CPO"><span class="pill warn">273 ₽</span></div>
+              <div class="c num" data-label="ДРР">9,4%</div>
+              <div class="c acts" data-label="Действия">
+                <button class="btn small ghost" type="button" data-act="pause">Пауза</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hint" style="margin:8px 2px 0">Ставка меняется по кластеру, а не по кампании. «Проблемные» — CPO выше цели 200 ₽; после изменения CPO пересчитывается и подтверждается в рублях.</p>
+      </article>
+
+      <div class="ads-grid">
+        <article class="card">
+          <h3>Кластеры и ставки</h3>
+          <p class="card-sub">Поиск «Лента упаковочная» · рекомендация по цели CPO</p>
+          <div class="table-wrap">
+            <div class="thead clusters-grid" aria-hidden="true">
+              <span>Кластер</span><span style="text-align:right">CTR</span><span style="text-align:right">CPO</span><span style="text-align:right">Ставка</span><span style="text-align:right">Цель, ₽</span><span style="text-align:right">Действие</span>
+            </div>
+            <div class="rows" id="clusters-rows">
+              <div class="row adsrow clusters-grid" data-cluster="лента упаковочная">
+                <div class="c camp" data-label="Кластер"><span class="prod-name">лента упаковочная</span></div>
+                <div class="c num" data-label="CTR">4,8%</div>
+                <div class="c num cpo" data-label="CPO"><span class="pill warn">214 ₽</span></div>
+                <div class="c num bid" data-label="Ставка">32 ₽</div>
+                <div class="c num" data-label="Рекомендация">28 ₽</div>
+                <div class="c acts" data-label="Действие"><button class="btn small" type="button" data-cact="apply" data-rec="28">Применить</button></div>
+              </div>
+              <div class="row adsrow clusters-grid" data-cluster="лента для коробок">
+                <div class="c camp" data-label="Кластер"><span class="prod-name">лента для коробок</span></div>
+                <div class="c num" data-label="CTR">6,2%</div>
+                <div class="c num cpo" data-label="CPO"><span class="pill ok">186 ₽</span></div>
+                <div class="c num bid" data-label="Ставка">30 ₽</div>
+                <div class="c num" data-label="Рекомендация">30 ₽</div>
+                <div class="c acts" data-label="Действие"><span class="tag ok">по цели</span></div>
+              </div>
+              <div class="row adsrow clusters-grid" data-cluster="скотч упаковочный">
+                <div class="c camp" data-label="Кластер"><span class="prod-name">скотч упаковочный</span></div>
+                <div class="c num" data-label="CTR">3,1%</div>
+                <div class="c num cpo" data-label="CPO"><span class="pill warn">248 ₽</span></div>
+                <div class="c num bid" data-label="Ставка">34 ₽</div>
+                <div class="c num" data-label="Рекомендация">26 ₽</div>
+                <div class="c acts" data-label="Действие"><button class="btn small" type="button" data-cact="apply" data-rec="26">Применить</button></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Поисковые запросы</h3>
+          <p class="card-sub">7 дней · показы, CTR, заказы</p>
+          <div class="table-wrap">
+            <div class="thead queries-grid" aria-hidden="true">
+              <span>Запрос</span><span style="text-align:right">Показы</span><span style="text-align:right">CTR</span><span style="text-align:right">Заказы</span><span style="text-align:right">Действие</span>
+            </div>
+            <div class="rows" id="queries-rows">
+              <div class="row adsrow queries-grid" data-q="лента упаковочная купить">
+                <div class="c camp" data-label="Запрос"><span class="prod-name">лента упаковочная купить</span></div>
+                <div class="c num" data-label="Показы">3 200</div>
+                <div class="c num" data-label="CTR">5,1%</div>
+                <div class="c num" data-label="Заказы">6</div>
+                <div class="c acts qacts" data-label="Действие"><span class="muted">—</span></div>
+              </div>
+              <div class="row adsrow queries-grid" data-q="лента упаковочная оптом">
+                <div class="c camp" data-label="Запрос"><span class="prod-name">лента упаковочная оптом</span></div>
+                <div class="c num" data-label="Показы">1 800</div>
+                <div class="c num" data-label="CTR">4,4%</div>
+                <div class="c num" data-label="Заказы">3</div>
+                <div class="c acts qacts" data-label="Действие"><span class="muted">—</span></div>
+              </div>
+              <div class="row adsrow queries-grid" data-q="бесплатно">
+                <div class="c camp" data-label="Запрос"><span class="prod-name">бесплатно</span></div>
+                <div class="c num" data-label="Показы">1 100</div>
+                <div class="c num" data-label="CTR">0,2%</div>
+                <div class="c num" data-label="Заказы">0</div>
+                <div class="c acts qacts" data-label="Действие"><button class="btn small" type="button" data-qact="minus">В минус</button></div>
+              </div>
+              <div class="row adsrow queries-grid" data-q="скотч для коробок">
+                <div class="c camp" data-label="Запрос"><span class="prod-name">скотч для коробок</span></div>
+                <div class="c num" data-label="Показы">900</div>
+                <div class="c num" data-label="CTR">0,9%</div>
+                <div class="c num" data-label="Заказы">0</div>
+                <div class="c acts qacts" data-label="Действие"><button class="btn small" type="button" data-qact="minus">В минус</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="minus-box">
+            <span class="muted">Минус-фразы:</span>
+            <span id="minus-list"><span class="muted" id="minus-empty">пока пусто</span></span>
+            <span class="tag">цель: 0 показов без заказов</span>
+          </div>
+        </article>
+      </div>
+
       <div class="ads-grid">
         <article class="card">
           <div class="ap-head">
@@ -1123,7 +1345,7 @@ details.data-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); 
           </div>
           <div class="mini-stats">
             <div class="mini"><div class="l">CPO сегодня</div><div class="v">214 ₽</div></div>
-            <div class="mini"><div class="l">Расход</div><div class="v">1 240 ₽</div></div>
+            <div class="mini"><div class="l">Расход</div><div class="v">4 820 ₽</div></div>
             <div class="mini"><div class="l">Изменений ставок</div><div class="v">6</div></div>
             <div class="mini"><div class="l">Кампаний</div><div class="v">3</div></div>
           </div>
@@ -1612,6 +1834,112 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     logLine(on ? 'автопилот включён (демо) · цель CPO 200 ₽' : 'автопилот выключен (демо)');
     toast(on ? 'Автопилот кампании включён — пробный режим' : 'Автопилот кампании выключен');
   });
+
+  /* ---------- реклама: управление ---------- */
+  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  var adRows = $$('#ads-camp-rows .row');
+  if (adRows.length) {
+    var adFilter = 'all';
+    var adsSub = $('#ads-sub');
+    function applyAdFilter() {
+      var n = 0, spend = 0;
+      adRows.forEach(function (r) {
+        var show = adFilter === 'all'
+          || (adFilter === 'problem' ? r.getAttribute('data-problem') === '1' : r.getAttribute('data-type') === adFilter);
+        r.hidden = !show;
+        if (show) { n++; spend += parseInt(r.getAttribute('data-spend'), 10) || 0; }
+      });
+      adsSub.textContent = n + ' ' + plural(n, ['кампания', 'кампании', 'кампаний']) + ' · расход ' + money(spend) + ' ₽ за сегодня';
+    }
+    $$('.chip[data-adfilter]').forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        $$('.chip[data-adfilter]').forEach(function (c) { c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
+        adFilter = ch.getAttribute('data-adfilter');
+        applyAdFilter();
+      });
+    });
+    applyAdFilter();
+    $('#ads-camp-rows').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      var row = btn.closest('.row');
+      var name = row.getAttribute('data-camp');
+      var act = btn.getAttribute('data-act');
+      if (act === 'bid') {
+        var bidEl = row.querySelector('.bid');
+        var oldBid = parseInt(bidEl.textContent, 10);
+        var newBid = Math.round(oldBid * 0.9);
+        bidEl.textContent = newBid + ' ₽';
+        btn.disabled = true;
+        btn.textContent = 'Ставка ' + newBid + ' ₽';
+        var cpo = row.querySelector('.cpo .pill');
+        if (cpo) setPill(cpo, 'info', 'пересчёт');
+        logLine('«' + name + '» · CPO ' + row.getAttribute('data-cpo') + ' ₽ выше цели → ставка ' + oldBid + ' → ' + newBid + ' ₽');
+        toast('«' + name + '»: ставка снижена до ' + newBid + ' ₽ · пересчёт CPO в 09:00');
+      } else if (act === 'pause') {
+        var paused = row.getAttribute('data-state') !== 'paused';
+        row.setAttribute('data-state', paused ? 'paused' : 'on');
+        setPill(row.querySelector('.status .pill'), paused ? 'muted' : 'ok', paused ? 'Пауза' : 'Активна', paused ? ICON.dash : ICON.check);
+        btn.textContent = paused ? 'Включить' : 'Пауза';
+        logLine('«' + name + '» · кампания ' + (paused ? 'поставлена на паузу' : 'включена'));
+        toast('«' + name + '»: ' + (paused ? 'пауза' : 'включена'));
+      }
+    });
+  }
+  var clusterRows = $('#clusters-rows');
+  if (clusterRows) {
+    clusterRows.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-cact="apply"]');
+      if (!btn) return;
+      var row = btn.closest('.row');
+      var name = row.getAttribute('data-cluster');
+      var bidEl = row.querySelector('.bid');
+      var oldBid = parseInt(bidEl.textContent, 10);
+      var rec = btn.getAttribute('data-rec');
+      bidEl.textContent = rec + ' ₽';
+      var cpo = row.querySelector('.cpo .pill');
+      if (cpo) setPill(cpo, 'info', 'пересчёт');
+      btn.disabled = true;
+      btn.textContent = 'Применено';
+      btn.className = 'btn small ghost';
+      logLine('кластер «' + name + '» · ставка ' + oldBid + ' → ' + rec + ' ₽ по цели CPO');
+      toast('Кластер «' + name + '»: ставка ' + rec + ' ₽ применена');
+    });
+  }
+  var queryRows = $('#queries-rows');
+  if (queryRows) {
+    queryRows.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-qact="minus"]');
+      if (!btn) return;
+      var row = btn.closest('.row');
+      var q = row.getAttribute('data-q');
+      var list = $('#minus-list');
+      var empty = $('#minus-empty');
+      if (empty) empty.remove();
+      var tag = document.createElement('span');
+      tag.className = 'tag ok';
+      tag.textContent = q;
+      list.appendChild(tag);
+      row.setAttribute('data-state', 'minus');
+      row.querySelector('.qacts').innerHTML = '<span class="tag ok">в минус-фразах</span>';
+      logLine('минус-фраза «' + q + '» добавлена · показы без заказов');
+      toast('«' + q + '» добавлена в минус-фразы');
+    });
+  }
+  var adTasks = $('#ad-tasks');
+  if (adTasks) {
+    adTasks.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-task]');
+      if (!btn) return;
+      var li = btn.closest('li');
+      btn.disabled = true;
+      btn.textContent = 'В работе';
+      var why = li.querySelector('.task-why');
+      if (why) why.textContent = 'Взято в работу · эффект подтверждается в рублях';
+      logLine('задача к 9:00 принята: ' + li.getAttribute('data-task'));
+      toast('Задача «' + li.getAttribute('data-task') + '» взята в работу');
+    });
+  }
 
   /* ---------- карточки ---------- */
   var cardsList = $('#cards-list');

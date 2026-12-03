@@ -373,6 +373,8 @@ details.data-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); 
 @keyframes tin { from { opacity: 0; transform: translateY(8px); } }
 
 .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; color: var(--muted); font-size: 11.5px; padding: 4px 2px; }
+.foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.foot a:hover { text-decoration: underline; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -1375,6 +1377,7 @@ details.data-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); 
   <footer class="foot">
     <span>FBS Hub — демонстрационный стенд. Все данные синтетические, клиентские данные не используются.</span>
     <span>Python · FastAPI · PostgreSQL · Celery · Docker · 2 600+ автотестов · сделано в Claude Code</span>
+    <a href="portfolio.html">Портфолио автора →</a>
   </footer>
 </div>
 

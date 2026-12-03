@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Константин Гончаров — портфолио</title>
+<meta name="description" content="Портфолио Константина Гончарова: FBS Hub — операционный контур для 12 кабинетов на Wildberries, Ozon и Яндекс Маркете; разработка с ИИ-агентами, автотесты, релизный цикл.">
+<meta name="theme-color" content="#1f2a44">
+<meta property="og:title" content="Константин Гончаров — портфолио">
+<meta property="og:description" content="Системы для маркетплейсов, которые работают каждый день: 12 кабинетов, 33 800+ заказов, 2 691 автотест.">
+<meta property="og:type" content="website">
+<style>
+[hidden] { display: none !important; }
+:root {
+  --bg: #eef1f6; --surface: #ffffff; --surface-2: #f4f6fa;
+  --text: #101624; --muted: #5a6578;
+  --line: #dde3ee; --accent: #2644c0; --accent-2: #1d3699; --accent-soft: #e9eefb; --on-accent: #ffffff;
+  --nav: #1f2a44; --nav-text: #c9d2e6; --nav-line: #3b4b72; --nav-head: #ffffff;
+  --ok: #12733a; --ok-soft: #e3f3e9; --warn: #9a4a08; --warn-soft: #fbefdd;
+  --wb: #a1148c;
+  --shadow: 0 1px 2px rgba(15, 21, 35, .06), 0 1px 6px rgba(15, 21, 35, .05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #101318; --surface: #1a1f27; --surface-2: #20262f;
+    --text: #f1f4fa; --muted: #a7b1c3;
+    --line: #333b49; --accent: #8ba4ff; --accent-2: #a8bcff; --accent-soft: #232c45; --on-accent: #10162a;
+    --nav: #151c2e; --nav-text: #c7d0e2; --nav-line: #2f3b57; --nav-head: #ffffff;
+    --ok: #74d6a0; --ok-soft: #16301f; --warn: #f0b06a; --warn-soft: #33240f;
+    --wb: #e58fd6;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101318; --surface: #1a1f27; --surface-2: #20262f;
+  --text: #f1f4fa; --muted: #a7b1c3;
+  --line: #333b49; --accent: #8ba4ff; --accent-2: #a8bcff; --accent-soft: #232c45; --on-accent: #10162a;
+  --nav: #151c2e; --nav-text: #c7d0e2; --nav-line: #2f3b57; --nav-head: #ffffff;
+  --ok: #74d6a0; --ok-soft: #16301f; --warn: #f0b06a; --warn-soft: #33240f;
+  --wb: #e58fd6;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, "Roboto", Arial, sans-serif;
+  font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- шапка ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; }
+.brand { display: flex; gap: 11px; align-items: center; color: inherit; text-decoration: none; min-width: 0; }
+.brand-mark { width: 42px; height: 42px; border-radius: 12px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 800; font-size: 14px; letter-spacing: .02em; flex: 0 0 auto; }
+.brand-text b { display: block; font-size: 14px; line-height: 1.2; }
+.brand-text small { color: var(--muted); font-size: 11.5px; }
+.nav { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.nav a:hover { color: var(--text); background: var(--surface); }
+.nav .nav-demo { color: var(--accent); background: var(--accent-soft); }
+
+/* ---------- обложка ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--nav); color: var(--nav-head);
+  border-radius: 24px; padding: 46px 44px;
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr); gap: 38px;
+  box-shadow: var(--shadow);
+}
+.hero::after {
+  content: ""; position: absolute; right: -140px; top: -160px; width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(108, 133, 232, .35), transparent 62%);
+  pointer-events: none;
+}
+.hero-copy, .hero-card { position: relative; z-index: 1; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 10.5px; font-weight: 700; color: var(--accent); margin: 0 0 10px; }
+.hero .eyebrow { color: #9db0ff; }
+.hero h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 14px; }
+.hero-role { font-size: clamp(18px, 2.2vw, 23px); line-height: 1.3; color: #e6ecff; margin: 0 0 14px; font-weight: 600; max-width: 680px; }
+.lead { color: var(--nav-text); font-size: 14.5px; max-width: 660px; margin: 0 0 24px; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 10px; padding: 11px 18px; font: inherit; font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-2); }
+.btn.ghost { border-color: var(--line); color: var(--text); background: transparent; }
+.btn.ghost:hover { background: var(--surface); }
+.hero .btn.primary { background: #fff; color: var(--nav); }
+.hero .btn.primary:hover { background: #e6ecff; }
+.hero .btn.ghost { border-color: var(--nav-line); color: var(--nav-head); }
+.hero .btn.ghost:hover { background: rgba(255,255,255,.06); }
+.hero-card { align-self: end; background: rgba(255,255,255,.06); border: 1px solid var(--nav-line); border-radius: 18px; padding: 22px; }
+.card-label { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #9db0ff; font-weight: 700; }
+.hero-num { font-size: 42px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; margin: 8px 0 0; }
+.hero-card p { color: var(--nav-text); font-size: 12.5px; margin: 4px 0 18px; }
+.hero-split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--nav-line); padding-top: 15px; }
+.hero-split b { display: block; font-size: 19px; line-height: 1.1; }
+.hero-split span { color: var(--nav-text); font-size: 10.5px; }
+
+/* ---------- секции ---------- */
+.section { padding-top: 58px; }
+.section-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.section-title > span { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; color: var(--accent); font-weight: 700; }
+.section-title h2 { font-size: clamp(24px, 3vw, 33px); letter-spacing: -.025em; margin: 0; }
+.section-title .section-sub { color: var(--muted); font-size: 12.5px; margin: 0; flex-basis: 100%; }
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.about-lead { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.4; letter-spacing: -.015em; margin: 0; }
+.about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.about-facts > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; box-shadow: var(--shadow); }
+.about-facts b { display: block; font-size: 21px; line-height: 1.15; }
+.about-facts span { color: var(--muted); font-size: 11px; }
+
+/* ---------- кейсы ---------- */
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
+.case-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 18px; }
+.case-head h3 { font-size: clamp(20px, 2.6vw, 28px); margin: 8px 0 0; letter-spacing: -.025em; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 11px; font-weight: 600; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+.link-arrow { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.link-arrow:hover { text-decoration: underline; }
+.case-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+.case-cols h4, .case-bottom h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; }
+.case-cols p { margin: 0; font-size: 14px; }
+.modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 0 0 20px; }
+.module { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; }
+.module b { display: block; font-size: 12.5px; margin-bottom: 2px; }
+.module span { color: var(--muted); font-size: 11px; line-height: 1.4; display: block; }
+
+.ads-panel {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); gap: 24px; align-items: center;
+  background: var(--nav); color: var(--nav-head); border-radius: 16px; padding: 24px; margin: 0 0 20px;
+}
+.ads-panel h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.015em; }
+.ads-panel .eyebrow { color: #9db0ff; margin-bottom: 6px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.checks li { position: relative; padding-left: 18px; color: var(--nav-text); font-size: 12.5px; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: #9db0ff; }
+.checks b { color: var(--nav-head); font-weight: 700; }
+.mock { background: var(--surface); color: var(--text); border-radius: 12px; padding: 13px 14px; font-size: 11px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+.mock-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
+.mock-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wb); flex: 0 0 auto; }
+.mock-pill { margin-left: auto; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; color: var(--muted); font-size: 10px; font-weight: 600; }
+.mock-row { display: grid; grid-template-columns: minmax(0, 1fr) 58px 48px; gap: 6px; padding: 6.5px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.mock-row:last-of-type { border-bottom: 0; }
+.mock-row span:nth-child(2), .mock-row span:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; }
+.mock-head { color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .06em; padding-bottom: 5px; }
+.mock-row .warn { color: var(--warn); font-weight: 700; }
+.mock-row .ok { color: var(--ok); font-weight: 700; }
+.mock-foot { color: var(--muted); font-size: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+
+.results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 0 0 20px; }
+.result { background: var(--accent-soft); border-radius: 12px; padding: 13px 14px; }
+.result b { display: block; font-size: 21px; line-height: 1.15; color: var(--accent); }
+.result span { color: var(--muted); font-size: 11px; }
+.case-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+.case-bottom p { margin: 0; font-size: 13px; }
+.case-note { margin: 14px 0 0; color: var(--muted); font-size: 11.5px; }
+
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.case.mini { padding: 23px; }
+.case-num { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 11px; color: var(--accent); font-weight: 700; }
+.case.mini h3 { margin: 5px 0 2px; font-size: 20px; letter-spacing: -.02em; }
+.mini-sub { color: var(--muted); font-size: 11.5px; margin: 0 0 10px; }
+.case.mini p { font-size: 13px; margin: 0 0 14px; }
+.case.mini a { color: var(--accent); font-weight: 700; font-size: 13px; text-decoration: none; }
+.case.mini a:hover { text-decoration: underline; }
+.muted { color: var(--muted); }
+
+/* ---------- подход ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; display: flex; gap: 12px; box-shadow: var(--shadow); }
+.step-num { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 11px; color: var(--accent); font-weight: 700; padding-top: 2px; flex: 0 0 auto; }
+.steps b { display: block; font-size: 13.5px; }
+.steps p { color: var(--muted); font-size: 12px; margin: 3px 0 0; }
+
+/* ---------- стек ---------- */
+.stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stack-group { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+.stack-group h4 { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 11.5px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 4px 9px; color: var(--text); }
+
+/* ---------- контакты ---------- */
+.cta { margin-top: 58px; background: var(--nav); color: var(--nav-head); border-radius: 20px; padding: 30px 32px; display: flex; justify-content: space-between; gap: 24px; align-items: center; flex-wrap: wrap; }
+.cta h2 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.025em; }
+.cta p { color: var(--nav-text); margin: 0; font-size: 13.5px; max-width: 640px; }
+.print-contact { display: none; }
+.cta .eyebrow { color: #9db0ff; }
+.cta-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.cta .btn.primary { background: #fff; color: var(--nav); }
+.cta .btn.primary:hover { background: #e6ecff; }
+.cta .btn.ghost { border-color: var(--nav-line); color: var(--nav-head); }
+.cta .btn.ghost:hover { background: rgba(255,255,255,.06); }
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 11.5px; padding: 26px 0 34px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 34px 30px; }
+  .hero-card { align-self: start; }
+  .about, .case-cols, .case-bottom { grid-template-columns: 1fr; }
+  .modules, .steps, .stack { grid-template-columns: 1fr 1fr; }
+  .ads-panel { grid-template-columns: 1fr; }
+  .results { grid-template-columns: repeat(2, 1fr); }
+  .case-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .wrap { padding: 0 16px; }
+  .top { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .nav { width: 100%; }
+  .nav a { padding: 6px 8px; font-size: 12px; }
+  .hero { padding: 24px; border-radius: 18px; }
+  .hero h1 { font-size: 40px; }
+  .modules, .steps, .stack, .results, .about-facts { grid-template-columns: 1fr; }
+  .case { padding: 20px; border-radius: 16px; }
+  .ads-panel { padding: 18px; }
+  .cta { padding: 24px; border-radius: 16px; }
+  .section { padding-top: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  @page { margin: 13mm; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .top, .hero-actions, .cta-actions { display: none !important; }
+  .hero, .ads-panel, .cta { background: #fff !important; color: #000 !important; border: 1px solid #bbb; box-shadow: none; }
+  .hero { padding: 24px; }
+  .hero::after { display: none; }
+  .hero .eyebrow, .ads-panel .eyebrow, .cta .eyebrow, .hero .btn { color: #555 !important; }
+  .hero-role, .lead, .hero-card p, .hero-split span, .checks li, .cta p { color: #333 !important; }
+  .print-contact { display: block; margin-top: 8px; color: #000 !important; }
+  .checks b { color: #000 !important; }
+  .hero-card { border-color: #bbb; }
+  .hero-num, .hero-split b { color: #000; }
+  .about-lead { font-size: 16pt; }
+  .section { padding-top: 18px; }
+  .section-title { break-after: avoid; }
+  .case { break-inside: auto; }
+  .case-head, .case-cols, .ads-panel, .results, .case-bottom, .module, .stack-group, .steps li, .result { break-inside: avoid; }
+  .case-head { break-after: avoid; }
+  a { color: #000 !important; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="portfolio.html" aria-label="Константин Гончаров — портфолио">
+      <span class="brand-mark">КГ</span>
+      <span class="brand-text"><b>Константин Гончаров</b><small>AI × e-commerce</small></span>
+    </a>
+    <nav class="nav" aria-label="Разделы портфолио">
+      <a href="#cases">Кейсы</a>
+      <a href="#approach">Подход</a>
+      <a href="#stack">Стек</a>
+      <a href="#contact">Контакты</a>
+      <a class="nav-demo" href="index.html">Демо-стенд ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Портфолио · 2026</p>
+      <h1>Константин Гончаров</h1>
+      <p class="hero-role">Строю системы для маркетплейсов и довожу их до ежедневной эксплуатации — с ИИ-агентами, автотестами и релизным циклом.</p>
+      <p class="lead">20 лет опыта, 11 из них — в B2B-продажах, с 2023 года — в e-commerce. Не заказываю разработку со стороны: сам ставлю задачи ИИ-агентам, проверяю код, принимаю результат и отвечаю за то, что система работает каждый день.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="index.html">Открыть демо-стенд</a>
+        <a class="btn ghost" href="#cases">Смотреть кейсы</a>
+        <a class="btn ghost" href="portfolio.pdf">Скачать PDF</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <span class="card-label">В эксплуатации</span>
+      <div class="hero-num">33 800+</div>
+      <p>заказов обработано<br>на трёх площадках</p>
+      <div class="hero-split">
+        <div><b>12</b><span>кабинетов</span></div>
+        <div><b>2 691</b><span>автотест</span></div>
+        <div><b>24/7</b><span>онлайн</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-title"><span>00</span><h2>Коротко</h2></div>
+    <div class="about">
+      <p class="about-lead">Мой основной продукт — FBS Hub: операционный контур, который закрывает заказы, остатки, карточки, этикетки, приёмку, экономику и рекламу для 12 кабинетов продавца.</p>
+      <div class="about-facts">
+        <div><b>12</b><span>кабинетов продавца</span></div>
+        <div><b>3</b><span>площадки по API: WB, Ozon, ЯМ</span></div>
+        <div><b>33 800+</b><span>заказов в базе</span></div>
+        <div><b>2 691</b><span>автотест в образе</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cases">
+    <div class="section-title">
+      <span>01</span><h2>FBS Hub</h2>
+      <p class="section-sub">Операционный контур маркетплейсов · production</p>
+    </div>
+    <article class="case">
+      <div class="case-head">
+        <div>
+          <div class="tags"><span class="tag">Production</span><span class="tag">12 кабинетов</span><span class="tag">WB · Ozon · ЯМ</span><span class="tag">24/7</span></div>
+          <h3>Один сервис вместо ручной работы в кабинетах</h3>
+        </div>
+        <a class="link-arrow" href="index.html">Демо-стенд →</a>
+      </div>
+
+      <div class="case-cols">
+        <div>
+          <h4>Задача</h4>
+          <p>Двенадцать кабинетов на трёх площадках жили в ручном режиме: заказы, остатки, этикетки, приёмка, карточки и реклама — в разных кабинетах и таблицах. Ошибка в остатке — оверселл, пропущенный заказ — штраф, ручная ставка — потерянный бюджет.</p>
+        </div>
+        <div>
+          <h4>Решение</h4>
+          <p>Один сервис, который забирает события по API, ведёт книгу остатков, передаёт изменения на все площадки, печатает этикетки, собирает листы сборки, считает юнит-экономику и управляет рекламой WB. Работает на собственном сервере по HTTPS, 24/7.</p>
+        </div>
+      </div>
+
+      <div class="modules">
+        <div class="module"><b>Заказы и сборка</b><span>события площадок, лист сборки, разделение, статусы</span></div>
+        <div class="module"><b>Остатки</b><span>книга, передача на 3 площадки, склады площадок, сверка каждые 15 минут</span></div>
+        <div class="module"><b>Карточки</b><span>создание и правка, характеристики, категории, тарифы</span></div>
+        <div class="module"><b>Этикетки</b><span>WB 58×40, Ozon и ЯМ 75×120, штрихкоды и QR</span></div>
+        <div class="module"><b>Приёмка FBW</b><span>поставки, решения, расхождения</span></div>
+        <div class="module"><b>Экономика</b><span>юнит-экономика, тарифы по API, план и факт</span></div>
+        <div class="module"><b>Реклама WB</b><span>кампании, ставки, кластеры, автопилот</span></div>
+        <div class="module"><b>Уведомления</b><span>Telegram, ежедневные сводки, повтор недоставленных</span></div>
+        <div class="module"><b>Помощник</b><span>ответы по данным хаба, действия по подтверждению</span></div>
+      </div>
+
+      <div class="ads-panel">
+        <div>
+          <p class="eyebrow">Ключевой блок для роли</p>
+          <h3>Реклама WB: от отчёта до ставки</h3>
+          <ul class="checks">
+            <li><b>Отчёт:</b> показы, клики, корзины, заказы, ДРР и конверсии по кампаниям, товарам и дням.</li>
+            <li><b>Рекомендации:</b> кого запускать и останавливать, цель CPO, бюджет на товар и период.</li>
+            <li><b>Управление:</b> ставки, ключевые и минус-фразы, зоны показов v4, позиции.</li>
+            <li><b>Журнал:</b> каждое действие с прежним состоянием, откат и метрики «до/после».</li>
+            <li><b>Автопилот:</b> цель CPO и проход раз в 7 дней; дневной лимит и расписание показов.</li>
+            <li><b>Аналитика:</b> часовая статистика, подбор слов, масштабирование, юнит-экономика.</li>
+          </ul>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-top"><span class="mock-dot"></span>Кампании WB<span class="mock-pill">3</span></div>
+          <div class="mock-row mock-head"><span>Кампания</span><span>CPO</span><span>Ставка</span></div>
+          <div class="mock-row"><span>Поиск · Лента</span><span class="warn">214 ₽</span><span>32 ₽</span></div>
+          <div class="mock-row"><span>Каталог · Короб</span><span class="ok">169 ₽</span><span>27 ₽</span></div>
+          <div class="mock-row"><span>Авто · Уголок</span><span class="warn">273 ₽</span><span>авто</span></div>
+          <div class="mock-foot">цель CPO 200 ₽ · пересчёт после изменения</div>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="result"><b>12</b><span>кабинетов</span></div>
+        <div class="result"><b>33 800+</b><span>заказов</span></div>
+        <div class="result"><b>114</b><span>миграций</span></div>
+        <div class="result"><b>2 691</b><span>автотест</span></div>
+      </div>
+
+      <div class="case-bottom">
+        <div>
+          <h4>Инженерия</h4>
+          <p>Python, FastAPI, PostgreSQL, Celery, Docker, Alembic, pytest, JavaScript. Миграции проверяются на реальном Postgres вперёд/назад/вперёд; перед выкаткой — полный набор тестов в образе, после — дамп БД, health-проверка и мониторинг.</p>
+        </div>
+        <div>
+          <h4>ИИ в разработке и в продукте</h4>
+          <p>Claude Code — основной инструмент: декомпозиция, ветки, код, тесты, ревью. Я ставлю задачу, проверяю код и принимаю результат. В продукте: помощник отвечает по данным хаба, карточки разбираются через DeepSeek. В работе: локальные модели — для поиска по базе знаний.</p>
+        </div>
+      </div>
+      <p class="case-note">Демо-стенд полностью интерактивный, данные синтетические — клиентские данные не используются.</p>
+    </article>
+
+    <div class="case-grid">
+      <article class="case mini">
+        <div class="case-num">02</div>
+        <h3>«Карточки»</h3>
+        <p class="mini-sub">Мастер карточек для WB, Ozon и ЯМ</p>
+        <p>Создание по образцу в три шага, перенос характеристик, подбор категории, тарифы по API и отправка на площадки. Отдельный сервис, 434 автотеста.</p>
+        <a href="index.html#cards">Посмотреть в демо →</a>
+      </article>
+      <article class="case mini">
+        <div class="case-num">03</div>
+        <h3>WB AI Platform</h3>
+        <p class="mini-sub">AI-инструменты для Wildberries</p>
+        <p>Отдельный проект: разбор карточек и поисковых запросов, визуальная аналитика через Groq Vision, рекомендации по контенту и ставкам. Claude, DeepSeek, Groq.</p>
+        <span class="muted">Приватный проект</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="approach">
+    <div class="section-title"><span>02</span><h2>Как я работаю с ИИ</h2></div>
+    <ol class="steps">
+      <li><span class="step-num">01</span><div><b>Задача</b><p>Бизнес-запрос превращаю в критерии готовности и проверяемый результат.</p></div></li>
+      <li><span class="step-num">02</span><div><b>Агент</b><p>Декомпозиция, контекст и ограничения; Claude Code ведёт разработку.</p></div></li>
+      <li><span class="step-num">03</span><div><b>Проверка</b><p>Читаю диф, гоняю тесты, проверяю на реальных API площадок.</p></div></li>
+      <li><span class="step-num">04</span><div><b>Тесты</b><p>Полный набор в Docker, ruff, jsdom; миграции на реальном PostgreSQL.</p></div></li>
+      <li><span class="step-num">05</span><div><b>Выпуск</b><p>Ветки, cherry-pick, бэкап, выкатка, health и мониторинг.</p></div></li>
+      <li><span class="step-num">06</span><div><b>Откат</b><p>Журнал действий, предыдущее состояние и бэкап БД — на случай ошибки.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="section-title"><span>03</span><h2>Стек</h2></div>
+    <div class="stack">
+      <div class="stack-group">
+        <h4>Backend</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Celery</span><span class="chip">Alembic</span><span class="chip">Docker</span><span class="chip">Linux</span></div>
+      </div>
+      <div class="stack-group">
+        <h4>Frontend</h4>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">без фреймворков</span></div>
+      </div>
+      <div class="stack-group">
+        <h4>Тесты и качество</h4>
+        <div class="chips"><span class="chip">pytest</span><span class="chip">ruff</span><span class="chip">jsdom</span><span class="chip">тестовый образ</span><span class="chip">миграции вперёд/назад</span></div>
+      </div>
+      <div class="stack-group">
+        <h4>API площадок</h4>
+        <div class="chips"><span class="chip">Wildberries</span><span class="chip">Ozon</span><span class="chip">Яндекс Маркет</span><span class="chip">Telegram Bot API</span></div>
+      </div>
+      <div class="stack-group">
+        <h4>AI</h4>
+        <div class="chips"><span class="chip">Claude Code</span><span class="chip">ChatGPT</span><span class="chip">DeepSeek</span><span class="chip">Groq</span><span class="chip">Qwen</span><span class="chip">Whisper</span></div>
+      </div>
+      <div class="stack-group">
+        <h4>Практики</h4>
+        <div class="chips"><span class="chip">git</span><span class="chip">ветки и ревью</span><span class="chip">релизный цикл</span><span class="chip">мониторинг</span><span class="chip">бэкапы</span><span class="chip">документация</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div>
+      <p class="eyebrow">Следующий шаг</p>
+      <h2>Готов к тестовому заданию</h2>
+      <p>Постановка задачи ИИ-агенту, проверка и приёмка результата, git, автотесты, описание изменений — формат третьего этапа отбора. Репозиторий приватный, открою доступ на время отбора.</p>
+      <p class="print-contact">Telegram: <a href="https://t.me/Konstantin_Sergeevich_Goncharov">@Konstantin_Sergeevich_Goncharov</a> · Демо-стенд: <a href="https://kot0310.github.io/fbs-hub-demo/">kot0310.github.io/fbs-hub-demo</a></p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn primary" href="index.html">Демо-стенд</a>
+      <a class="btn ghost" href="https://t.me/Konstantin_Sergeevich_Goncharov">Telegram</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Константин Гончаров · 2026</span>
+    <span>Демо-стенд: все данные синтетические</span>
+  </footer>
+
+</div>
+</body>
+</html>

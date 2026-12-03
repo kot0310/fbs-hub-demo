@@ -5,3 +5,5 @@
 Все данные синтетические; клиентские данные не используются.
 
 Открыть: https://kot0310.github.io/fbs-hub-demo/
+
+Портфолио: https://kot0310.github.io/fbs-hub-demo/portfolio.html
